@@ -219,7 +219,7 @@ spec:
                   GIT_SHA=$(gh pr view "$GIT_PR" --repo "${PARAM_GIT_URL}" --json headRefOid --jq .headRefOid)
                   GIT_SHA_SHORT=$(git rev-parse --short "${GIT_SHA}")
 
-                  REPO=$(cd "${WORKSPACE_DATA_PATH}" && make -s print-repo)
+                  REPO=$(sed -n 's/^IMG ?= //p' Makefile | cut -d: -f1)
                   export REPO
                   PR_TAG=$(skopeo list-tags docker://"${REPO}" | jq -r '.Tags[]' | grep -E ".*-pr-${GIT_PR}-${GIT_SHA_SHORT}$" | sort -r | head -n 1)
                   export PR_TAG
@@ -233,7 +233,7 @@ spec:
 
                   echo "Promoting ${REPO}:${PR_TAG} to ${REPO}:${NEW_TAG}"
                   skopeo copy docker://"${REPO}:${PR_TAG}" docker://"${REPO}:${NEW_TAG}" --multi-arch all --preserve-digests
-                  echo "${REPO}:${NEW_TAG}" > "${WORKSPACE_RESULTS_PATH}"
+                  printf '%s' "${REPO}:${NEW_TAG}" > "${WORKSPACE_RESULTS_PATH}"
 
                   if [ "${PARAM_SEMANTIC_RELEASE}" = "true" ]; then
                     calculate_next_version

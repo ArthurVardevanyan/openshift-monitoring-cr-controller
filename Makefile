@@ -85,7 +85,7 @@ ko-build: test ## Build multi-arch docker image with the manager.
 .PHONY: ko-build-pipeline
 ko-build-pipeline: test-pipeline ## Build multi-arch docker image with the manager.
 	ko build --bare --sbom none --image-label quay.expires-after="${EXPIRE}" --tags "${TAG}"
-	echo "${KO_DOCKER_REPO}:${TAG}" > "${WORKSPACE_RESULTS_PATH}"
+	printf '%s' "${KO_DOCKER_REPO}:${TAG}" > "${WORKSPACE_RESULTS_PATH}"
 
 .PHONY: build
 build: manifests generate fmt vet ## Build manager binary.
