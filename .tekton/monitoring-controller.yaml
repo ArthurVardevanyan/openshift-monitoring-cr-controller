@@ -233,7 +233,7 @@ spec:
 
                   echo "Promoting ${REPO}:${PR_TAG} to ${REPO}:${NEW_TAG}"
                   skopeo copy docker://"${REPO}:${PR_TAG}" docker://"${REPO}:${NEW_TAG}" --multi-arch all --preserve-digests
-                  echo "${REPO}:${NEW_TAG}" > "${WORKSPACE_RESULTS_PATH}"
+                  printf '%s' "${REPO}:${NEW_TAG}" > "${WORKSPACE_RESULTS_PATH}"
 
                   if [ "${PARAM_SEMANTIC_RELEASE}" = "true" ]; then
                     calculate_next_version
