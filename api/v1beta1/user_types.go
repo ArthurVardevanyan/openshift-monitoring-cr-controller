@@ -30,6 +30,12 @@ type UserSpec struct {
 	PrometheusOperator PrometheusOperator `json:"prometheusOperator,omitempty"`
 	Prometheus         Prometheus         `json:"prometheus,omitempty"`
 	ThanosRuler        ThanosRuler        `json:"thanosRuler,omitempty"`
+	// NamespacesWithoutLabelEnforcement defines the list of namespaces for
+	// which Prometheus and Thanos Ruler in user-defined monitoring don't
+	// enforce the namespace label value in PrometheusRule objects.
+	// +listType=set
+	// +optional
+	NamespacesWithoutLabelEnforcement []string `json:"namespacesWithoutLabelEnforcement,omitempty"`
 }
 
 type Alertmanager struct {
