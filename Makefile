@@ -5,12 +5,12 @@ WORKSPACE_RESULTS_PATH ?= /tmp/image
 IMG ?= registry.arthurvardevanyan.com/homelab/openshift-monitoring-cr-controller:$(TAG)
 # ENVTEST_K8S_VERSION refers to the version of kubebuilder assets to be downloaded by envtest binary.
 # https://github.com/kubernetes-sigs/controller-tools/blob/main/envtest-releases.yaml
-ENVTEST_K8S_VERSION = 1.36.2
+ENVTEST_K8S_VERSION = 1.38.0
 ## Tool Versions
 # https://github.com/kubernetes-sigs/kustomize/releases
-KUSTOMIZE_VERSION ?= v5.8.1
+KUSTOMIZE_VERSION ?= v5.8.3
 # https://github.com/kubernetes-sigs/controller-tools/releases
-CONTROLLER_TOOLS_VERSION ?= v0.21.0
+CONTROLLER_TOOLS_VERSION ?= v0.23.0
 export KO_DOCKER_REPO=$(shell echo $(IMG) | cut -d: -f1)
 
 # Get the currently used golang install path (in GOPATH/bin, unless GOBIN is set)

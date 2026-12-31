@@ -139,12 +139,13 @@ Must be named `cluster-monitoring-config`. Maps to the ConfigMap of the same nam
 
 Must be named `user-workload-monitoring-config`. Maps to the ConfigMap of the same name in `openshift-user-workload-monitoring`.
 
-| Field                | Description                                                              |
-| -------------------- | ------------------------------------------------------------------------ |
-| `alertmanager`       | Alertmanager settings (enabled, enableAlertmanagerConfig, storage)       |
-| `prometheusOperator` | Prometheus Operator settings (logLevel, nodeSelector, tolerations)       |
-| `prometheus`         | Prometheus settings (retention, enforcedSampleLimit, resources, storage) |
-| `thanosRuler`        | Thanos Ruler settings (resources, storage)                               |
+| Field                               | Description                                                                           |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| `alertmanager`                      | Alertmanager settings (enabled, enableAlertmanagerConfig, storage)                    |
+| `prometheusOperator`                | Prometheus Operator settings (logLevel, nodeSelector, tolerations)                    |
+| `prometheus`                        | Prometheus settings (retention, enforcedSampleLimit, resources, storage)              |
+| `thanosRuler`                       | Thanos Ruler settings (resources, storage)                                            |
+| `namespacesWithoutLabelEnforcement` | Namespaces whose `PrometheusRule` objects are exempt from namespace label enforcement |
 
 ### PVC Reconciliation
 
