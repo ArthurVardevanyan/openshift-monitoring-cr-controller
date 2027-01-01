@@ -146,6 +146,8 @@ spec:
                   value: $(params.event)
                 - name: PARAM_SEMANTIC_RELEASE
                   value: $(params.semantic-release)
+                - name: GIT_CONFIG_GLOBAL
+                  value: /dev/shm/gitconfig
               volumeMounts:
                 - name: cache
                   mountPath: /go/pkg
